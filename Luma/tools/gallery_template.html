@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>风景与人像 · 拾光 4.0 样片室</title>
+<style>
+:root{color-scheme:dark;--background:#15161a;--ink:#f3f2f6;--muted:#a2a4b0;--line:#33343c;--lav:#c5b6ff;--panel:#202126;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;background:var(--background)}
+main{width:min(1560px,95vw);margin:auto;padding:0 0 24px}
+header,footer,.row,.brand,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--line)}
+.brand b{font:700 22px "Segoe UI",sans-serif;letter-spacing:1.5px}
+.brand svg{width:36px;height:36px}
+.brand em{font-style:normal;letter-spacing:2px;color:#d4cde7;border-left:1px solid #45454f;padding-left:16px;margin-left:4px}
+.caption{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,23vw,348px);gap:clamp(20px,3vw,48px);margin-top:clamp(20px,4vh,54px);align-items:center}
+.viewer{min-width:0}
+figure{aspect-ratio:3/2;position:relative;max-width:calc(117vh - 95px);margin:0 auto;overflow:hidden;background:#25262d;--divider:46%;--scale:1;--ox:50%;--oy:50%;outline-offset:5px;border-radius:4px;user-select:none;touch-action:none;cursor:ew-resize;isolation:isolate}
+figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;pointer-events:none;transform:scale(var(--scale));transform-origin:var(--ox) var(--oy);will-change:transform}
+.original{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--divider)) 0 0)}
+.handle{pointer-events:none;position:absolute;top:0;bottom:0;left:var(--divider);border-left:2px solid white;filter:drop-shadow(0 1px 4px #0007)}
+.handle i{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;background:white;color:#292935;border-radius:50%}
+.handle svg{width:26px;height:26px}
+.chip{position:absolute;top:15px;left:16px;color:white;background:#12121ad6;border:1px solid #ffffff35;font-size:12px;padding:4px 12px;border-radius:5px;pointer-events:none}
+#right{left:auto;right:16px}
+.toolbar{margin:15px auto 0;max-width:calc(117vh - 95px);flex-wrap:wrap;gap:7px}
+.tools{display:flex;gap:5px;align-items:center}
+button{font:inherit;cursor:pointer;color:#dedfe8;background:transparent;border:1px solid transparent;outline-offset:2px;border-radius:7px;padding:6px 10px;transition:background .15s,border-color .15s}
+button:hover{background:#32333b}
+button:focus-visible,figure:focus-visible{outline:2px solid var(--lav)}
+button[data-view]{border-color:var(--line);font-size:13px}
+button[aria-pressed="true"]{color:#ece6ff;background:#373249;border-color:#9981f1}
+button[data-view][aria-pressed="true"]{color:var(--lav);border-color:#51476f}
+#full{font-size:13px;color:var(--lav);border:1px solid #403c50}
+#counter{font:12px var(--mono);color:var(--lav);letter-spacing:1px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,31px);line-height:1.25;font-weight:600;letter-spacing:.04em}
+.sub{color:var(--muted);margin:10px 0 19px;line-height:1.75;font-size:13px}
+nav{display:grid;gap:6px;max-height:46vh;overflow-y:auto;scrollbar-width:thin}
+nav button{display:grid;grid-template-columns:76px 1fr 14px;gap:13px;align-items:center;min-width:0;text-align:left;padding:7px;background:var(--panel)}
+nav button img{width:76px;aspect-ratio:1.53;display:block;object-fit:cover;border-radius:4px}
+nav span{display:block}
+nav strong{font-size:14px;font-weight:600}
+nav small{font-size:12px;display:block;color:#a6a7b1}
+nav i{border-radius:50%;border:1px solid #575763;width:10px;height:10px;display:block}
+nav button[aria-pressed=true] i{border-color:#d1c9f7;background:var(--lav);box-shadow:0 0 0 2px #373249 inset}
+nav button[aria-pressed=true] small{color:#c5bfe0}
+aside section{margin-top:18px;border-top:1px solid var(--line);padding:12px 0 0}
+section h2{font-size:13px;margin-bottom:6px;color:var(--lav);font-weight:500}
+section p{font-size:13px;color:#c2c3ce;line-height:1.8;min-height:70px}
+footer{border-top:1px solid var(--line);margin-top:clamp(20px,4vh,48px);padding-top:15px;color:var(--muted);font-size:12px}
+kbd{font-size:11px;border:1px solid #41414b;padding:1px 5px;border-radius:4px;color:#d6d3e2;margin:0 4px}
+[hidden]{display:none!important}
+@media(max-height:820px) and (min-width:901px){header{height:58px}.layout{margin-top:14px}nav button{padding:5px;grid-template-columns:68px 1fr 14px}nav button img{width:68px;height:45px}.sub{margin:6px 0 12px}aside section{margin-top:11px;padding-top:8px}section p{min-height:60px}footer{margin-top:12px}h1{font-size:23px}}
+@media(max-width:900px){main{width:94%}.layout{grid-template-columns:1fr;align-items:start;gap:18px;margin-top:17px}header{height:57px}.brand svg{width:29px;height:29px}.brand b{font-size:19px}.brand em{font-size:12px;padding-left:9px}.brand{gap:7px}header .caption{font-size:11px}.toolbar{margin-top:10px}h1{font-size:20px}.sub{margin:6px 0 12px}nav{grid-template-columns:repeat(3,1fr);gap:7px}nav button{grid-template-columns:1fr;gap:6px;padding:5px}nav button img{width:100%;height:clamp(43px,13vw,95px)}nav span{text-align:center}nav small,nav i,footer>div:last-child{display:none}nav strong{font-size:13px}section p{min-height:0}aside section{margin-top:14px}footer{margin-top:16px}button[data-view],#full{padding:5px 8px;font-size:12px}.handle i{width:33px;height:33px}.chip{font-size:11px;padding:2px 8px;top:9px;left:9px}#right{right:9px}.tools{gap:3px}}
+@media(max-width:420px){.brand em{letter-spacing:1px}header .caption{font-size:10px}.sub{font-size:12px}nav strong{font-size:12px}.toolbar{gap:5px}button[data-view],#full{padding:4px 6px}.handle svg{width:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">{{ICON}}<b>LUMA</b><em>拾光 4.0 · 样片室</em></div>
+  <span class="caption">午后庭院 &nbsp; / &nbsp; 1536 × 1024</span>
+</header>
+<div class="layout">
+  <div class="viewer">
+    <figure tabindex="0" role="slider" aria-label="拖动比较原片和处理结果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46">
+      <img id="edited" alt="拾光处理结果">
+      <div class="original"><img id="source" alt="午后庭院原片"></div>
+      <span class="chip" id="left">原片</span><span class="chip" id="right">综合成片</span>
+      <div class="handle"><i><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8 5 13l5 5M16 8l5 5-5 5"/></svg></i></div>
+    </figure>
+    <div class="toolbar">
+      <div class="tools" aria-label="局部放大">
+        <button data-view="all" aria-pressed="true">全片</button>
+        <button data-view="face" aria-pressed="false">眼镜</button>
+        <button data-view="hair" aria-pressed="false">发丝</button>
+        <button data-view="wall" aria-pressed="false">砖墙</button>
+      </div>
+      <button id="full" aria-pressed="false">看完整效果</button>
+    </div>
+  </div>
+  <aside>
+    <div class="row"><h1>精修前后对比</h1><span id="counter">01 / 09</span></div>
+    <p class="sub">拖动白线比较原片。选择下方的风景或人像效果，点选局部可放大细节。</p>
+    <nav aria-label="选择效果"></nav>
+    <section aria-live="polite"><h2 id="path"></h2><p id="detail"></p></section>
+  </aside>
+</div>
+<footer><div>原片由 AI 生成。各项效果均使用拾光 4.0 的本地处理引擎，展示图片为 JPEG。</div><div><kbd>←</kbd><kbd>→</kbd> 移动分界线 &emsp;<kbd>空格</kbd> 按住看原片</div></footer>
+</main>
+<script>
+const data={{IMAGES}}
+const options=[
+ ["blue","晴空湖蓝","天空与湖水分开调整","风景 → 晴空湖蓝","天空压高光，水面增加通透度。查看山脊、树梢和水岸有没有明显光晕。"],
+ ["sunset","金色日落","还原傍晚暖光","风景 → 金色日落","高光加暖，阴影稍冷。用右侧冷暖滑杆调整，不替换天空。"],
+ ["forest","山野胶片","降低饱和度，抬高黑位","风景 → 山野胶片","柔化黑位，单独增强山体和植被的层次。按住空格看原始色彩。"],
+ ["complete","综合成片","精修、消除与背景柔焦","智能自然 → 消除 → 背景","先处理肤质和明暗，再移除红色行李箱，最后降低背景反差，增加少量景深。切到「砖墙」可查看原本被遮住的区域。"],
+ ["removed","大范围消除","物体与投影一起修补","消除 → AI 点选 → 执行消除","点选行李箱，投影方向设为左下，范围 55，启用三种接缝比选。模型根据两侧内容推测墙面和台阶，砖纹不会与真实场景完全一致。"],
+ ["skin","遮挡保护","保留镜框，弱化局部瑕疵","人像 → 智能避开眼镜和遮挡物","使用默认智能自然方案。放大眼镜附近，查看镜框、眉毛和指尖边缘有没有被一起磨平。"],
+ ["matte","复杂抠图","逆光发丝与手指间隙","背景 → 抠图修边 → 复杂遮挡","这里使用灰蓝底。细发丝会有透明度，漏掉的部分可在原图上使用「重新判边」或「保留前景」补画。"],
+ ["lens","景深虚化","青橙色调与柔化光斑","背景 → 景深 → 景深虚化","背景采用青橙电影风格，景深强度 59。远处的亮点与墙砖逐渐虚化，人物轮廓尽量保持清楚。"],
+ ["mono","人物留彩","背景黑白，保留人物色彩","背景 → 美化调色 → 人物留彩","这张只调整了背景。注意对比镜框、肤色、衣服和发丝的色彩，以及手指后方的背景。"]
+]
+const $=s=>document.querySelector(s)
+const figure=$("figure"), full=$("#full")
+const portraitViews={all:[1,50,50],face:[2.8,80,29],hair:[2.55,37,29],wall:[2.3,2,69]}
+const landscapeViews={all:[1,50,50],face:[2.7,70,13],hair:[2.3,9,46],wall:[2.6,24,93]}
+let views=landscapeViews
+let split=46,previous=46,selected=0,showAll=false,held=false
+function position(value){
+ split=Math.min(100,Math.max(0,value))
+ figure.style.setProperty('--divider',split+'%')
+ figure.setAttribute('aria-valuenow',Math.round(split))
+ figure.setAttribute('aria-valuetext','原片 '+Math.round(split)+'%')
+ $('#left').hidden=split*figure.clientWidth/100<82
+ $('#right').hidden=(100-split)*figure.clientWidth/100<120
+}
+function state(whole){
+ showAll=whole
+ full.setAttribute('aria-pressed',String(whole))
+ full.textContent=whole?'恢复分屏':'看完整效果'
+}
+function select(i){
+ selected=i
+ const [id,title,sub,path,detail]=options[i]
+ const land=i<3
+ views=land?landscapeViews:portraitViews
+ $('#source').src=land?data.lake:data.original
+ $('#source').alt=land?'雪山湖畔原片':'午后庭院原片'
+ $('.caption').textContent=$('#source').alt.slice(0,4)+'   /   1536 × 1024'
+ document.querySelectorAll('[data-view]').forEach((el,n)=>el.textContent=(land?['全片','雪峰','林木','小船']:['全片','眼镜','发丝','砖墙'])[n])
+ if((i<3)!==(window.lastLand??true))zoom('all')
+ window.lastLand=land
+ $('#edited').src=data[id]
+ $('#edited').alt='拾光 4.0 · '+title
+ $('#right').textContent=title
+ $('#path').textContent=path
+ $('#detail').textContent=detail
+ $('#counter').textContent=String(i+1).padStart(2,'0')+' / 09'
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ if(!showAll&&split>94)position(46)
+}
+function zoom(k){
+ const [scale,x,y]=views[k]
+ figure.style.setProperty('--scale',String(scale))
+ figure.style.setProperty('--ox',x+'%')
+ figure.style.setProperty('--oy',y+'%')
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===k)))
+ if(!showAll)position(46)
+}
+options.forEach(([id,name,hint],i)=>{
+ const button=document.createElement('button')
+ button.setAttribute('aria-label',name)
+ const img=document.createElement('img')
+ img.src=data[id];img.alt=''
+ const span=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small')
+ strong.textContent=name;small.textContent=hint
+ span.append(strong,small);button.append(img,span,document.createElement('i'))
+ button.onclick=()=>select(i);$('nav').append(button)
+})
+$('#source').src=data.original
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>zoom(b.dataset.view))
+function drag(e){
+ const r=figure.getBoundingClientRect()
+ state(false);position((e.clientX-r.left)/r.width*100)
+}
+figure.onpointerdown=e=>{figure.setPointerCapture(e.pointerId);drag(e)}
+figure.onpointermove=e=>{if(figure.hasPointerCapture(e.pointerId))drag(e)}
+figure.ondblclick=()=>{state(false);zoom('all')}
+full.onclick=()=>{if(showAll){state(false);position(previous||46)}else{previous=split;state(true);position(0)}}
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName=='BUTTON'&&e.code=='Space')return
+ if(e.code=='Space'){e.preventDefault();if(!held){held=true;previous=split;position(100)}}
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();state(false);position(({ArrowLeft:split-4,ArrowRight:split+4,Home:0,End:100})[e.key])
+ }
+})
+function release(){if(held){held=false;position(previous)}}
+window.addEventListener("keyup",e=>{if(e.code=="Space")release()})
+window.addEventListener('blur',release)
+window.addEventListener('resize',()=>position(split))
+select(0);position(46)
+</script>
+</body></html>

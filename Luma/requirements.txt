@@ -1,0 +1,14 @@
+numpy==2.2.6
+opencv-contrib-python==4.12.0.88
+mediapipe==0.10.33
+PySide6-Essentials==6.9.3
+PySide6-Addons==6.9.3
+Pillow==13.0.0
+pillow-heif==1.9.0
+rawpy==0.28.0
+tifffile==2026.11.26
+onnxruntime-directml==1.24.4
+imagecodecs==2026.11.11
+pyinstaller==6.22.3
+cryptography==51.0.1
+qrcode==8.2

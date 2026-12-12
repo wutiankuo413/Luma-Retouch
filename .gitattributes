@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.java text eol=lf
+*.ps1 text eol=lf
+*.png binary
+*.ico binary
+*.icc binary
+Luma/assets/comparison.html -diff linguist-generated=true
+Luma/assets/icons/** linguist-vendored=true
