@@ -37,7 +37,7 @@ py -3.12 -m venv .venv
 
 高级处理模块包括 `matting.py` 的人像解析、局部透明度估计和深度，`background.py` 的背景分区调色，`removal.py` 的大范围修补，以及 `icc.py` 和 `softproof.py` 的色彩管理和打样。工作区格式为版本 4，兼容读取 2 和 3。风景处理由 scenery.py 和 land_panel.py 负责，推荐与恢复由 automatic.py 和 integration.py 负责。prism_host.py 通过 Qt WebEngine 本地协议承载棱光 0.8，内嵌副本见 prism。样片室用 gallery.py 离线展示，无需启动 HTTP 服务。
 
-重新生成样片时依次执行 tools/render_examples.py、tools/build_gallery.py 和 tools/project_examples.py，随后打包。tools/package.py 只在新发布时执行，默认会拒绝覆盖已有压缩包。
+重新生成样片时依次执行 tools/render_examples.py、tools/build_gallery.py 和 tools/project_examples.py，随后打包。仓库根目录中的 LumaMobile/tools_package.py 只在双端新发布时执行，默认会拒绝覆盖已有压缩包。
 
 ## 开发验证
 
